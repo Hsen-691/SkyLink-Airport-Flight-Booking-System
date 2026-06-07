@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Book flights and manage airport screens</h1>
+    <p>Search flights, create bookings, print tickets, and control live departure/arrival boards.</p>
+    <a class="btn" href="{{ url_for('search_flights') }}">Search Flights</a>
+  </div>
+</section>
+<h2>Available Flights</h2>
+<div class="cards">
+{% for f in flights %}
+  <div class="card">
+    <h3>{{ f.flight_number }} · {{ f.airline }}</h3>
+    <p><b>{{ f.origin }}</b> → <b>{{ f.destination }}</b></p>
+    <p>{{ f.departure_time.strftime('%Y-%m-%d %H:%M') }} · Gate {{ f.gate }}</p>
+    <span class="status">{{ f.status }}</span>
+    <a class="btn small" href="{{ url_for('book_flight', flight_id=f.id) }}">Book</a>
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

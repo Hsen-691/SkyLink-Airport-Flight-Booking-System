@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Search Flights</h1>
+<form class="search-box" method="get">
+  <input name="origin" placeholder="From e.g. BEY" value="{{ request.args.get('origin','') }}">
+  <input name="destination" placeholder="To e.g. DXB" value="{{ request.args.get('destination','') }}">
+  <input name="date" type="date" value="{{ request.args.get('date','') }}">
+  <button class="btn">Search</button>
+</form>
+<table>
+<thead><tr><th>Flight</th><th>Route</th><th>Departure</th><th>Arrival</th><th>Gate</th><th>Status</th><th>Seats</th><th></th></tr></thead>
+<tbody>
+{% for f in flights %}
+<tr><td>{{ f.flight_number }}<br><small>{{ f.airline }}</small></td><td>{{ f.origin }} → {{ f.destination }}</td><td>{{ f.departure_time.strftime('%Y-%m-%d %H:%M') }}</td><td>{{ f.arrival_time.strftime('%H:%M') }}</td><td>{{ f.gate }}</td><td><span class="status">{{ f.status }}</span></td><td>{{ f.available_seats }}</td><td><a class="btn small" href="{{ url_for('book_flight', flight_id=f.id) }}">Book</a></td></tr>
+{% else %}<tr><td colspan="8">No flights found.</td></tr>{% endfor %}
+</tbody>
+</table>
+{% endblock %}

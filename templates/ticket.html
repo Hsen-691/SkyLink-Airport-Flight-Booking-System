@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="ticket">
+  <h1>Boarding Ticket</h1>
+  <div class="ticket-grid">
+    <div><small>Reference</small><b>{{ booking.reference }}</b></div>
+    <div><small>Passenger</small><b>{{ booking.passenger_name }}</b></div>
+    <div><small>Flight</small><b>{{ booking.flight.flight_number }}</b></div>
+    <div><small>Route</small><b>{{ booking.flight.origin }} → {{ booking.flight.destination }}</b></div>
+    <div><small>Departure</small><b>{{ booking.flight.departure_time.strftime('%Y-%m-%d %H:%M') }}</b></div>
+    <div><small>Gate</small><b>{{ booking.flight.gate }}</b></div>
+    <div><small>Seat</small><b>{{ booking.seat_number or 'TBA' }}</b></div>
+    <div><small>Status</small><b>{{ booking.status }}</b></div>
+  </div>
+  <button onclick="window.print()" class="btn">Print Ticket</button>
+</div>
+{% endblock %}

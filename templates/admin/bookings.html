@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Bookings</h1>
+<table><thead><tr><th>Ref</th><th>Passenger</th><th>Flight</th><th>Class</th><th>Price</th><th>Status</th><th></th></tr></thead><tbody>
+{% for b in bookings %}<tr><td>{{ b.reference }}</td><td>{{ b.passenger_name }}<br><small>{{ b.passenger_email }}</small></td><td>{{ b.flight.flight_number }} {{ b.flight.origin }}→{{ b.flight.destination }}</td><td>{{ b.travel_class }}</td><td>${{ '%.2f'|format(b.total_price) }}</td><td>{{ b.status }}</td><td>{% if b.status == 'Confirmed' %}<form method="post" action="{{ url_for('cancel_booking', booking_id=b.id) }}"><button class="btn small danger">Cancel</button></form>{% endif %}</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

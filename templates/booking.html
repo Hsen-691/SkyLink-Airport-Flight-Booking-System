@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-card wide">
+  <h2>Book {{ flight.flight_number }}</h2>
+  <p>{{ flight.origin }} → {{ flight.destination }} · {{ flight.departure_time.strftime('%Y-%m-%d %H:%M') }}</p>
+  <form method="post">
+    <label>Passenger Name</label><input name="passenger_name" required>
+    <label>Email</label><input name="passenger_email" type="email" required>
+    <label>Phone</label><input name="passenger_phone" required>
+    <label>Class</label><select name="travel_class"><option>Economy</option><option>Business</option></select>
+    <label>Seat Number</label><input name="seat_number" placeholder="Optional e.g. 12A">
+    <button class="btn">Confirm Booking</button>
+  </form>
+</div>
+{% endblock %}

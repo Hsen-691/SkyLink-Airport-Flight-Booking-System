@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Manage Flights</h1><a class="btn" href="{{ url_for('flight_form') }}">Add Flight</a>
+<table><thead><tr><th>Flight</th><th>Route</th><th>Departure</th><th>Arrival</th><th>Gate</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+{% for f in flights %}<tr><td>{{ f.flight_number }}<br><small>{{ f.airline }}</small></td><td>{{ f.origin }} → {{ f.destination }}</td><td>{{ f.departure_time.strftime('%Y-%m-%d %H:%M') }}</td><td>{{ f.arrival_time.strftime('%Y-%m-%d %H:%M') }}</td><td>{{ f.gate }}</td><td>{{ f.status }}</td><td><a class="btn small" href="{{ url_for('flight_form', flight_id=f.id) }}">Edit</a><form method="post" action="{{ url_for('delete_flight', flight_id=f.id) }}" style="display:inline"><button class="btn small danger" onclick="return confirm('Delete flight?')">Delete</button></form></td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

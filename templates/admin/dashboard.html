@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Admin Dashboard</h1>
+<div class="stats">
+  <div><b>{{ stats.flights }}</b><span>Flights</span></div>
+  <div><b>{{ stats.bookings }}</b><span>Bookings</span></div>
+  <div><b>{{ stats.confirmed }}</b><span>Confirmed</span></div>
+  <div><b>${{ '%.2f'|format(stats.revenue) }}</b><span>Revenue</span></div>
+</div>
+<div class="actions"><a class="btn" href="{{ url_for('admin_flights') }}">Manage Flights</a><a class="btn" href="{{ url_for('admin_bookings') }}">Manage Bookings</a></div>
+{% endblock %}
